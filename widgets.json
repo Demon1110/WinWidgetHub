@@ -6,6 +6,33 @@
   "count": 97,
   "widgets": [
     {
+      "id": "image-watermark",
+      "name": "图片加水印",
+      "description": "文字或图片水印，单个或平铺，批量压到整批图上，原图不动",
+      "version": "2.0.0",
+      "author": "WinWidget",
+      "category": "media",
+      "updated": "2026-12-03",
+      "icon": "https://demon1110.github.io/WinWidgetHub/src/image-watermark/icon.svg",
+      "preview": "https://demon1110.github.io/WinWidgetHub/src/image-watermark/preview/preview.webp",
+      "previews": [
+        "https://demon1110.github.io/WinWidgetHub/src/image-watermark/preview/preview.webp"
+      ],
+      "permissions": [
+        "file.read",
+        "file.write",
+        "shell.launch"
+      ],
+      "bytes": 75704,
+      "sha256": "e32098436349faa1347ea721833ffd6830ddddffc423c04a3b0865a9095c842f",
+      "download": "https://demon1110.github.io/WinWidgetHub/widgets/image-watermark-2.0.0.fwz",
+      "page": "https://github.com/Demon1110/WinWidgetHub/tree/main/src/image-watermark",
+      "surfaces": [
+        "window"
+      ],
+      "defaultSurface": "window"
+    },
+    {
       "id": "snapcut",
       "name": "SnapCut 截图",
       "description": "截图、标注、长截图、贴图，一个窗口全做完",
@@ -548,28 +575,6 @@
         "window"
       ],
       "defaultSurface": "window"
-    },
-    {
-      "id": "image-watermark",
-      "name": "图片加水印",
-      "description": "挑一个文件夹，先预览水印效果，再一次把所有图存成 -watermarked 副本，原图不动",
-      "version": "1.0.0",
-      "author": "WinWidget",
-      "category": "media",
-      "updated": "2026-11-21",
-      "icon": "https://demon1110.github.io/WinWidgetHub/src/image-watermark/icon.svg",
-      "preview": "https://demon1110.github.io/WinWidgetHub/src/image-watermark/preview/preview.webp",
-      "previews": [
-        "https://demon1110.github.io/WinWidgetHub/src/image-watermark/preview/preview.webp"
-      ],
-      "permissions": [
-        "file.read",
-        "file.write"
-      ],
-      "bytes": 21811,
-      "sha256": "664b6c1f5905079b9eafc02cc89787bc0b49ff5f432a1482f748c029bcf8ba58",
-      "download": "https://demon1110.github.io/WinWidgetHub/widgets/image-watermark-1.0.0.fwz",
-      "page": "https://github.com/Demon1110/WinWidgetHub/tree/main/src/image-watermark"
     },
     {
       "id": "json-edit",

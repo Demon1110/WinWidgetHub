@@ -2,62 +2,59 @@
   "id": "image-watermark",
   "name": { "zh-TW": "圖片加水印", "zh-CN": "图片加水印", "en": "Image watermark" },
   "description": {
-    "zh-TW": "挑一個資料夾，先預覽水印效果，再一次把所有圖存成 -watermarked 副本，原圖不動",
-    "zh-CN": "挑一个文件夹，先预览水印效果，再一次把所有图存成 -watermarked 副本，原图不动",
-    "en": "Pick a folder, preview the mark, then stamp every image into a -watermarked copy — originals untouched"
+    "zh-TW": "文字或圖片水印，單個或平鋪，批量壓到整批圖上，原圖不動",
+    "zh-CN": "文字或图片水印，单个或平铺，批量压到整批图上，原图不动",
+    "en": "Text or image watermarks, single or tiled, stamped across a whole batch — originals untouched"
   },
-  "version": "1.0.0",
-  "date": "2026-11-21",
+  "version": "2.0.0",
+  "date": "2026-12-03",
   "author": "WinWidget",
   "entry": "index.html",
   "icon": "icon.svg",
   "category": "media",
   "aliases": [],
-  "size": { "width": 400, "height": 420, "minWidth": 300, "minHeight": 320, "maxWidth": 1400, "maxHeight": 1400, "grow": 0.9 },
-  "permissions": ["file.read", "file.write"],
+  "size": { "width": 460, "height": 380, "minWidth": 320, "minHeight": 300, "maxWidth": 1400, "maxHeight": 1400, "grow": 0.8 },
+  "surfaces": ["window"],
+  "defaultSurface": "window",
+  "window": { "width": 1040, "height": 760, "minWidth": 900, "minHeight": 560, "singleInstance": true },
+  "permissions": ["file.read", "file.write", "shell.launch"],
   "settings": [
     {
-      "key": "folder",
+      "key": "dir",
       "type": "folder",
-      "label": { "zh-TW": "圖片資料夾", "zh-CN": "图片文件夹", "en": "Image folder" },
-      "default": "%USERPROFILE%\\Pictures"
+      "label": { "zh-TW": "儲存目錄", "zh-CN": "保存目录", "en": "Save folder" },
+      "default": "%USERPROFILE%\\Pictures\\Watermarked"
     },
     {
-      "key": "text",
-      "type": "text",
-      "label": { "zh-TW": "水印文字", "zh-CN": "水印文字", "en": "Mark text" },
-      "default": "WinWidget"
-    },
-    {
-      "key": "pos",
+      "key": "format",
       "type": "select",
-      "label": { "zh-TW": "位置", "zh-CN": "位置", "en": "Position" },
-      "default": "br",
+      "label": { "zh-TW": "圖片格式", "zh-CN": "图片格式", "en": "Format" },
+      "default": "png",
       "options": [
-        { "value": "tl", "label": { "zh-TW": "左上", "zh-CN": "左上", "en": "Top left" } },
-        { "value": "tr", "label": { "zh-TW": "右上", "zh-CN": "右上", "en": "Top right" } },
-        { "value": "bl", "label": { "zh-TW": "左下", "zh-CN": "左下", "en": "Bottom left" } },
-        { "value": "br", "label": { "zh-TW": "右下", "zh-CN": "右下", "en": "Bottom right" } },
-        { "value": "center", "label": { "zh-TW": "居中", "zh-CN": "居中", "en": "Centre" } }
+        { "value": "png", "label": { "zh-TW": "PNG 無損", "zh-CN": "PNG 无损", "en": "PNG" } },
+        { "value": "jpg", "label": { "zh-TW": "JPG 小體積", "zh-CN": "JPG 小体积", "en": "JPG" } }
       ]
     },
     {
-      "key": "opacity",
+      "key": "quality",
       "type": "slider",
-      "label": { "zh-TW": "不透明度", "zh-CN": "不透明度", "en": "Opacity" },
-      "default": 45, "min": 10, "max": 100, "step": 5
+      "label": { "zh-TW": "JPG 品質", "zh-CN": "JPG 质量", "en": "JPG quality" },
+      "default": 92,
+      "min": 60,
+      "max": 100,
+      "step": 2
     },
     {
-      "key": "scale",
-      "type": "slider",
-      "label": { "zh-TW": "字号（相对短边）", "zh-CN": "字号（相对短边）", "en": "Size (% of short side)" },
-      "default": 4, "min": 2, "max": 12, "step": 1
+      "key": "suffix",
+      "type": "text",
+      "label": { "zh-TW": "檔名後綴", "zh-CN": "文件名后缀", "en": "Name suffix" },
+      "default": "-watermarked"
     },
     {
-      "key": "color",
-      "type": "color",
-      "label": { "zh-TW": "顏色", "zh-CN": "颜色", "en": "Colour" },
-      "default": "#ffffff"
+      "key": "reveal",
+      "type": "boolean",
+      "label": { "zh-TW": "存完定位到檔案", "zh-CN": "存完定位到文件", "en": "Reveal after saving" },
+      "default": false
     }
   ]
 }

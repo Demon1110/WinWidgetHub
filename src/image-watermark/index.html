@@ -1,22 +1,168 @@
 <!doctype html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header>
-    <span id="count" class="count"></span>
-    <button id="run" class="primary">开始加水印</button>
-  </header>
-  <div class="stage" id="stage">
-    <img id="preview" alt="">
-    <div id="empty" class="empty">选择文件夹后显示预览</div>
-    <div id="mark" class="mark" hidden></div>
-  </div>
-  <div class="progress"><div id="bar" class="bar"></div></div>
-  <div id="status" class="status"></div>
-  <div id="toast" class="toast"></div>
-  <script src="main.js"></script>
-</body>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>图片加水印</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <img class="logo" src="icon.svg" alt="" aria-hidden="true" />
+        <div>
+          <h1>图片加水印</h1>
+          <p class="sub">文字或图片水印，批量处理，原图不动</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="pill" id="count">0 张</span>
+        <button class="ghost" id="clear">清空</button>
+        <button class="primary" id="run">保存到本地</button>
+      </div>
+    </header>
+
+    <main class="body">
+      <section class="left">
+        <div class="left-actions">
+          <button class="mini" id="addFiles">添加图片</button>
+          <button class="mini" id="addFolder">添加文件夹</button>
+        </div>
+        <div class="list" id="list"></div>
+        <div class="drop" id="drop">
+          <div class="drop-icon">＋</div>
+          <b>拖图片到这里</b>
+          <span>单张、多张、整个文件夹都行</span>
+        </div>
+      </section>
+
+      <section class="stage">
+        <div class="stage-head">
+          <span class="stage-name" id="stageName">还没有图片</span>
+          <span class="stage-meta" id="stageMeta"></span>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="preview"></canvas>
+          <div class="stage-empty" id="stageEmpty">选一张图看效果</div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <div class="group">
+          <label>水印类型</label>
+          <div class="seg" id="kind">
+            <button data-v="text">文字水印</button>
+            <button data-v="image">图片水印</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <label>水印布局</label>
+          <div class="seg" id="layout">
+            <button data-v="single">单个</button>
+            <button data-v="tile">平铺</button>
+          </div>
+        </div>
+
+        <div class="group" id="gPos">
+          <label>水印方向</label>
+          <div class="grid9" id="pos">
+            <button data-v="tl"></button><button data-v="tc"></button><button data-v="tr"></button>
+            <button data-v="cl"></button><button data-v="cc"></button><button data-v="cr"></button>
+            <button data-v="bl"></button><button data-v="bc"></button><button data-v="br"></button>
+          </div>
+        </div>
+
+        <div class="group" id="gText">
+          <label>水印文字</label>
+          <input id="text" type="text" placeholder="输入水印内容" />
+          <div class="row2">
+            <select id="font"></select>
+            <button class="toggle" id="bold" title="加粗">B</button>
+          </div>
+        </div>
+
+        <div class="group" id="gImg">
+          <label>水印图片</label>
+          <div class="row2">
+            <button class="mini" id="pickMark">选择图片</button>
+            <span class="dim ellipsis" id="markName">未选择</span>
+          </div>
+        </div>
+
+        <div class="pair">
+          <div class="cell">
+            <div class="group" id="gSize">
+              <label>字号 <b id="sizeVal">5%</b></label>
+              <input type="range" id="size" min="1" max="20" step="1" />
+            </div>
+            <div class="group" id="gScale">
+              <label>水印大小 <b id="scaleVal">20%</b></label>
+              <input type="range" id="scale" min="5" max="80" step="1" />
+            </div>
+          </div>
+          <div class="group">
+            <label>透明度 <b id="opacityVal">60%</b></label>
+            <input type="range" id="opacity" min="5" max="100" step="5" />
+          </div>
+        </div>
+
+        <div class="pair">
+          <div class="group">
+            <label>旋转 <b id="angleVal">0°</b></label>
+            <input type="range" id="angle" min="-90" max="90" step="5" />
+          </div>
+          <div class="group" id="gGap">
+            <label>平铺间距 <b id="gapVal">15%</b></label>
+            <input type="range" id="gap" min="2" max="60" step="1" />
+          </div>
+        </div>
+
+        <div class="group" id="gColor">
+          <label>颜色</label>
+          <div class="colors" id="colors"><input type="color" id="color" value="#ffffff" /></div>
+        </div>
+
+        <div class="group">
+          <label>保存目录</label>
+          <div class="row2">
+            <input id="dir" type="text" readonly />
+            <button class="mini" id="pickDir">选择</button>
+          </div>
+        </div>
+
+        <div class="pair">
+          <div class="group">
+            <label>保存格式</label>
+            <div class="seg" id="format">
+              <button data-v="png">PNG</button>
+              <button data-v="jpg">JPG</button>
+            </div>
+          </div>
+          <div class="group" id="gQuality">
+            <label>JPG 质量 <b id="qualityVal">92</b></label>
+            <input type="range" id="quality" min="60" max="100" step="2" />
+          </div>
+        </div>
+
+        <div class="pair">
+          <div class="group">
+            <label>文件名后缀</label>
+            <input id="suffix" type="text" />
+          </div>
+          <div class="group">
+            <label class="check"><input type="checkbox" id="reveal" /> 存完定位到文件</label>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <div class="track"><i id="bar"></i></div>
+      <span class="status" id="status">准备就绪</span>
+    </footer>
+
+    <div class="toast" id="toast" hidden></div>
+    <script src="main.js"></script>
+  </body>
 </html>
