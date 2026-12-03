@@ -5,6 +5,7 @@ const grid = $("grid");
 const cats = $("cats");
 const count = $("count");
 const toast = $("toast");
+const sizes = $("sizes");
 
 // [emoji, category, 中文关键词, English keywords]
 const DATA = [
@@ -344,9 +345,38 @@ q.addEventListener("keydown", (e) => {
   }
 });
 
+// Cell size lives in the window: this tool never shows up in the control center, so the only
+// place to change its setting is here.
+const SIZES = [
+  ["s", { "zh-TW": "小", "zh-CN": "小", en: "S" }],
+  ["m", { "zh-TW": "中", "zh-CN": "中", en: "M" }],
+  ["l", { "zh-TW": "大", "zh-CN": "大", en: "L" }],
+];
+
+function renderSizes(current) {
+  sizes.innerHTML = "";
+  for (const [value, label] of SIZES) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = t(label);
+    b.title = t({ "zh-TW": "格子大小", "zh-CN": "格子大小", en: "Cell size" });
+    b.setAttribute("aria-pressed", current === value ? "true" : "false");
+    b.addEventListener("click", () => {
+      applySettings({ size: value });
+      widget.settings.set("size", value).catch((e) => {
+        toast.textContent = String(e.message || e);
+        toast.classList.add("on");
+      });
+    });
+    sizes.appendChild(b);
+  }
+}
+
 function applySettings(s) {
+  const size = (s && s.size) || "m";
   document.body.classList.remove("size-s", "size-m", "size-l");
-  document.body.classList.add(`size-${(s && s.size) || "m"}`);
+  document.body.classList.add(`size-${size}`);
+  renderSizes(size);
 }
 
 applySettings(widget.settings.get());

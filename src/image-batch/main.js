@@ -9,8 +9,18 @@ const bar = document.getElementById("bar");
 const status = document.getElementById("status");
 const runBtn = document.getElementById("run");
 const toast = document.getElementById("toast");
+const gear = document.getElementById("gear");
+const panel = document.getElementById("panel");
+const folderPath = document.getElementById("folderPath");
+const pickBtn = document.getElementById("pickFolder");
+const widthInput = document.getElementById("width");
+const formatSelect = document.getElementById("format");
+const qualityRange = document.getElementById("quality");
+const qualityVal = document.getElementById("qualityVal");
+const sharpenBox = document.getElementById("sharpen");
 
 let opts = { folder: "", width: 1600, format: "keep", quality: 82, sharpen: true };
+let home = ""; // the profile folder, so the default "%USERPROFILE%\Pictures" reads as a real path
 let files = [];
 let first = null;
 let running = false;
@@ -101,7 +111,7 @@ async function inspect() {
     return;
   }
   try {
-    const listing = await widget.files.list("folder", { recursive: false });
+    const listing = await widget.file.list(opts.folder, { recursive: false });
     files = (listing?.files || []).filter(
       (f) => !f.isDir && IMAGE_EXT.includes((f.ext || f.name.split(".").pop() || "").toLowerCase().replace(".", "")),
     );
@@ -134,6 +144,7 @@ async function inspect() {
     status.textContent = first.name;
   } catch (e) {
     count.textContent = String(e.message || e);
+    status.textContent = "在右上角「设置」里重新选一次图片文件夹";
     runBtn.disabled = true;
   }
 }
@@ -191,11 +202,81 @@ async function run() {
 function apply(s) {
   const folderChanged = s && s.folder !== undefined && s.folder !== opts.folder;
   opts = Object.assign(opts, s || {});
+  syncPanel();
   if (folderChanged) inspect();
   else if (files.length) inspect();
 }
+
+// ── the settings the page owns ───────────────────────────────────────────────
+// A window tool is opened from the library and never listed in the control center, so its form
+// has to live here. Every change goes through `widget.settings.set` so it survives closing.
+
+function syncPanel() {
+  const shown = (opts.folder || "").replace(/%USERPROFILE%/i, home);
+  folderPath.textContent = shown || "未选择";
+  folderPath.title = shown || "";
+  widthInput.value = Math.round(opts.width);
+  formatSelect.value = opts.format;
+  qualityRange.value = opts.quality;
+  qualityVal.textContent = opts.quality;
+  sharpenBox.checked = !!opts.sharpen;
+  const lossy = opts.format === "jpeg" || opts.format === "webp" || opts.format === "keep";
+  qualityRange.disabled = !lossy;
+  qualityRange.closest(".field").style.opacity = lossy ? "1" : "0.45";
+}
+
+function save(key, value, recheck) {
+  opts[key] = value;
+  widget.settings.set(key, value).catch((e) => toastSay(String(e.message || e)));
+  syncPanel();
+  if (recheck && files.length) inspect();
+}
+
+gear.addEventListener("click", () => {
+  const open = panel.hidden;
+  panel.hidden = !open;
+  gear.setAttribute("aria-expanded", String(open));
+});
+
+document.addEventListener("pointerdown", (e) => {
+  if (panel.hidden) return;
+  if (panel.contains(e.target) || gear.contains(e.target)) return;
+  panel.hidden = true;
+  gear.setAttribute("aria-expanded", "false");
+});
+
+pickBtn.addEventListener("click", async () => {
+  try {
+    const picked = await widget.files.pick("folder");
+    if (picked) {
+      opts.folder = picked;
+      syncPanel();
+      inspect();
+    }
+  } catch (e) {
+    toastSay(String(e.message || e));
+  }
+});
+
+widthInput.addEventListener("change", () => {
+  const n = Math.max(120, Math.min(8000, Math.round(Number(widthInput.value) || 1600)));
+  save("width", n, true);
+});
+
+formatSelect.addEventListener("change", () => save("format", formatSelect.value, true));
+
+qualityRange.addEventListener("input", () => { qualityVal.textContent = qualityRange.value; });
+qualityRange.addEventListener("change", () => save("quality", Number(qualityRange.value), true));
+
+sharpenBox.addEventListener("change", () => save("sharpen", sharpenBox.checked, true));
 
 runBtn.addEventListener("click", run);
 apply(widget.settings.get());
 if (widget.settings.onChange) widget.settings.onChange(apply);
 inspect();
+if (widget.paths && widget.paths.named) {
+  widget.paths
+    .named("home")
+    .then((p) => { home = p || ""; syncPanel(); })
+    .catch(() => {});
+}

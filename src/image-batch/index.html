@@ -8,7 +8,33 @@
   <header>
     <div class="title">批量缩图</div>
     <div id="count" class="count"></div>
+    <span class="grow"></span>
+    <button id="gear" class="gear" type="button" aria-expanded="false">设置</button>
   </header>
+  <section id="panel" class="panel" hidden>
+    <div class="field">
+      <span class="lab">图片文件夹</span>
+      <div class="row"><span id="folderPath" class="path"></span><button id="pickFolder" class="mini" type="button">选择</button></div>
+    </div>
+    <div class="field">
+      <span class="lab">目标宽度</span>
+      <div class="row"><input id="width" class="num" type="number" min="120" max="8000" step="10"><span class="unit">px</span></div>
+    </div>
+    <div class="field">
+      <span class="lab">输出格式</span>
+      <select id="format">
+        <option value="keep">保持原样</option>
+        <option value="jpeg">JPEG</option>
+        <option value="webp">WebP</option>
+        <option value="png">PNG</option>
+      </select>
+    </div>
+    <div class="field">
+      <span class="lab">JPEG / WebP 质量 <b id="qualityVal">82</b></span>
+      <input id="quality" type="range" min="40" max="100" step="2">
+    </div>
+    <label class="check"><input id="sharpen" type="checkbox"><span>缩图后轻微锐化</span></label>
+  </section>
   <div class="stats">
     <div class="stat"><span class="k">原尺寸</span><span id="srcSize" class="v">—</span></div>
     <div class="stat"><span class="k">输出</span><span id="outSize" class="v">—</span></div>
