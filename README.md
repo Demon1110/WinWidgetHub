@@ -10,6 +10,7 @@ src/                    每个组件一个文件夹，文件夹名就是组件 i
     main.js
     style.css
     icon.svg            清单里的 logo
+    icon.png            可选：64×64 位图，窗口工具的原生标题栏用它（标题栏只认位图，SVG 画不进去）
     preview/             预览图（可选）
       preview.webp       推荐：一张透明背景 WebP，宽 300–700
       instrument.zh-CN.webp  可选：需要按主题/语言各一张时才这样命名

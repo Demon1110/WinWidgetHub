@@ -25,8 +25,8 @@
         "file.write",
         "shell.launch"
       ],
-      "bytes": 74246,
-      "sha256": "b02e26863b94a0e0ce3d25907549649fa4d3de5a501524b5a4e043e4c7b31caf",
+      "bytes": 77785,
+      "sha256": "0dae8e8dda474f11c83e53516e6cd791d1413e45302c358fb56c64a2acea7c4b",
       "download": "https://demon1110.github.io/WinWidgetHub/widgets/snapcut-1.0.0.fwz",
       "page": "https://github.com/Demon1110/WinWidgetHub/tree/main/src/snapcut",
       "surfaces": [
@@ -386,8 +386,8 @@
       "permissions": [
         "clipboard"
       ],
-      "bytes": 30450,
-      "sha256": "8323057813658e19b1e6ef602d7a5138931de1585e3b275917c75cabc67d78e0",
+      "bytes": 33906,
+      "sha256": "f0cc7b1c29e1ba893e1eea8a20f29d93d4bb1afea5e45b2feb982bf82550d731",
       "download": "https://demon1110.github.io/WinWidgetHub/widgets/emoji-search-1.0.0.fwz",
       "page": "https://github.com/Demon1110/WinWidgetHub/tree/main/src/emoji-search",
       "surfaces": [
@@ -540,8 +540,8 @@
         "file.read",
         "file.write"
       ],
-      "bytes": 27607,
-      "sha256": "ace55a7323daad92644f9d05cc82f3691a3daeb211f1ae8f40430b308050e071",
+      "bytes": 31041,
+      "sha256": "7c39c9ee41f7abaeb62a9790124352fe80b86f3b941cba9b4874794511652fbe",
       "download": "https://demon1110.github.io/WinWidgetHub/widgets/image-batch-1.0.0.fwz",
       "page": "https://github.com/Demon1110/WinWidgetHub/tree/main/src/image-batch",
       "surfaces": [

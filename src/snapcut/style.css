@@ -33,9 +33,7 @@ body {
 .brand { display: flex; gap: 10px; align-items: center; }
 
 .logo {
-  width: 26px; height: 26px; border-radius: 8px;
-  background: linear-gradient(140deg, #0a84ff, #64d2ff 55%, #ffd60a);
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55);
+  width: 26px; height: 26px; display: block; flex: none;
 }
 
 h1 { font-size: 15px; margin: 0; letter-spacing: 0.2px; }
