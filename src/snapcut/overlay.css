@@ -1,0 +1,122 @@
+* { box-sizing: border-box; }
+
+/* 覆盖层按屏幕物理像素工作，必须 1:1：抵掉宿主给组件页注入的 body zoom(--w-size-scale)。 */
+html, body { zoom: 1 !important; }
+
+/* `display: flex` on the bars would otherwise beat the `hidden` attribute. */
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font: 12px/1.4 "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+  cursor: crosshair;
+  user-select: none;
+}
+
+#view { position: fixed; inset: 0; display: block; }
+
+.hud {
+  position: fixed;
+  background: rgba(17, 19, 23, 0.86);
+  color: #f2f5f8;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3px;
+  pointer-events: none;
+}
+
+.bar, .palette {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 10px;
+  background: rgba(24, 26, 31, 0.94);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.38);
+  cursor: default;
+}
+
+.bar button, .palette button {
+  border: none;
+  background: transparent;
+  color: #dfe4ea;
+  width: 30px;
+  height: 28px;
+  border-radius: 7px;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bar button.wide { width: auto; padding: 0 9px; font-size: 12px; }
+
+.bar button:hover, .palette button:hover { background: rgba(255, 255, 255, 0.12); }
+.bar button.on { background: #0a84ff; color: #fff; }
+
+.sep { width: 1px; height: 16px; background: rgba(255, 255, 255, 0.16); margin: 0 5px; }
+
+.palette .dot {
+  width: 20px;
+  height: 20px;
+  margin: 0 2px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.palette .dot.on { box-shadow: 0 0 0 2px #0a84ff, inset 0 0 0 1px rgba(255,255,255,.5); }
+
+.palette .ring {
+  position: relative;
+  background: conic-gradient(#ff3b30, #ffd60a, #34c759, #0a84ff, #bf5af2, #ff3b30);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.palette .ring input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+
+.palette .w { width: 26px; font-size: 11px; }
+.palette .w.on { background: #0a84ff; color: #fff; }
+
+.tipal {
+  position: fixed;
+  right: 18px;
+  bottom: 16px;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(24, 26, 31, 0.72);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.textbox { position: fixed; z-index: 9; }
+.textbox input {
+  background: rgba(24, 26, 31, 0.9);
+  border: 1px solid #0a84ff;
+  color: #fff;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font: inherit;
+  min-width: 160px;
+  outline: none;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(17, 19, 23, 0.92);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12px;
+}

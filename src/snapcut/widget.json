@@ -1,0 +1,78 @@
+{
+  "id": "snapcut",
+  "name": { "zh-TW": "SnapCut 截圖", "zh-CN": "SnapCut 截图", "en": "SnapCut" },
+  "description": {
+    "zh-TW": "截圖、標註、長截圖、貼圖，一個窗口全做完",
+    "zh-CN": "截图、标注、长截图、贴图，一个窗口全做完",
+    "en": "Shot, annotate, scroll-capture and pin — all in one window"
+  },
+  "version": "1.0.0",
+  "date": "2026-12-03",
+  "author": "WinWidget",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "category": "productivity",
+  "aliases": [],
+  "size": { "width": 460, "height": 360, "minWidth": 320, "minHeight": 300, "maxWidth": 1400, "maxHeight": 1200, "grow": 0.8 },
+  "surfaces": ["window"],
+  "defaultSurface": "window",
+  "window": { "width": 720, "height": 560, "minWidth": 520, "minHeight": 420, "singleInstance": true },
+  "hotkey": "Ctrl+Alt+A",
+  "permissions": ["screen", "clipboard", "file.read", "file.write", "shell.launch"],
+  "settings": [
+    {
+      "key": "dir",
+      "type": "folder",
+      "label": { "zh-TW": "儲存目錄", "zh-CN": "保存目录", "en": "Save folder" },
+      "default": "%USERPROFILE%\\Pictures\\SnapCut"
+    },
+    {
+      "key": "format",
+      "type": "select",
+      "label": { "zh-TW": "圖片格式", "zh-CN": "图片格式", "en": "Format" },
+      "default": "png",
+      "options": [
+        { "value": "png", "label": { "zh-TW": "PNG 無損", "zh-CN": "PNG 无损", "en": "PNG" } },
+        { "value": "jpg", "label": { "zh-TW": "JPG 小體積", "zh-CN": "JPG 小体积", "en": "JPG" } }
+      ]
+    },
+    {
+      "key": "copyAfter",
+      "type": "boolean",
+      "label": { "zh-TW": "存完同時複製", "zh-CN": "存完同时复制", "en": "Copy after saving" },
+      "default": true
+    },
+    {
+      "key": "revealAfter",
+      "type": "boolean",
+      "label": { "zh-TW": "存完定位到檔案", "zh-CN": "存完定位到文件", "en": "Reveal after saving" },
+      "default": false
+    },
+    {
+      "key": "color",
+      "type": "select",
+      "label": { "zh-TW": "標註顏色", "zh-CN": "标注颜色", "en": "Annotation color" },
+      "default": "#ff3b30",
+      "options": [
+        { "value": "#ff3b30", "label": { "zh-TW": "紅", "zh-CN": "红", "en": "Red" } },
+        { "value": "#ff9500", "label": { "zh-TW": "橙", "zh-CN": "橙", "en": "Orange" } },
+        { "value": "#ffd60a", "label": { "zh-TW": "黃", "zh-CN": "黄", "en": "Yellow" } },
+        { "value": "#34c759", "label": { "zh-TW": "綠", "zh-CN": "绿", "en": "Green" } },
+        { "value": "#0a84ff", "label": { "zh-TW": "藍", "zh-CN": "蓝", "en": "Blue" } },
+        { "value": "#ffffff", "label": { "zh-TW": "白", "zh-CN": "白", "en": "White" } },
+        { "value": "#000000", "label": { "zh-TW": "黑", "zh-CN": "黑", "en": "Black" } }
+      ]
+    },
+    {
+      "key": "stroke",
+      "type": "select",
+      "label": { "zh-TW": "標註粗細", "zh-CN": "标注粗细", "en": "Stroke width" },
+      "default": "4",
+      "options": [
+        { "value": "2", "label": { "zh-TW": "細", "zh-CN": "细", "en": "Thin" } },
+        { "value": "4", "label": { "zh-TW": "中", "zh-CN": "中", "en": "Medium" } },
+        { "value": "7", "label": { "zh-TW": "粗", "zh-CN": "粗", "en": "Bold" } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>SnapCut Pin</title>
+    <style>
+      html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+      body { display: flex; align-items: center; justify-content: center; }
+      img {
+        width: 100%; height: 100%; object-fit: fill; display: block;
+        -webkit-user-drag: none; user-select: none;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      }
+      .hint {
+        position: fixed; left: 50%; bottom: 6px; transform: translateX(-50%);
+        font: 11px/1.4 "Microsoft YaHei UI", sans-serif; color: #fff;
+        background: rgba(17, 19, 23, 0.72); border-radius: 10px; padding: 2px 8px;
+        opacity: 0; transition: opacity 0.18s ease; pointer-events: none; white-space: nowrap;
+      }
+      body:hover .hint { opacity: 1; }
+    </style>
+  </head>
+  <body data-ww-drag>
+    <img id="shot" alt="" draggable="false" />
+    <span class="hint">拖动移动 · 滚轮缩放 · Ctrl+滚轮调透明度 · Esc 关掉</span>
+    <script src="pin.js"></script>
+  </body>
+</html>

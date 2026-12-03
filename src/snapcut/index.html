@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SnapCut</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <h1>SnapCut</h1>
+          <p class="sub" data-t="tagline">截图、标注、长截图、贴图，一个窗口全做完</p>
+        </div>
+      </div>
+      <button id="gear" class="icon-btn" data-t="settings" title="设置">⚙</button>
+    </header>
+
+    <main class="body">
+      <section class="shoot">
+        <button id="shoot" class="shoot-btn">
+          <span class="shoot-key" id="hotkey">Ctrl+Alt+A</span>
+          <span class="shoot-text" data-t="shoot">截 图</span>
+          <span class="shoot-hint" data-t="shootHint">按下即框选，光标在哪块屏就在哪块屏</span>
+        </button>
+        <div class="actions">
+          <button id="longShot" class="ghost" data-t="longShot">长截图</button>
+          <button id="openDir" class="ghost" data-t="openDir">打开目录</button>
+        </div>
+      </section>
+
+      <section class="recent">
+        <div class="recent-head">
+          <span data-t="recent">最近一张</span>
+          <span id="recentMeta" class="meta"></span>
+        </div>
+        <div id="recentBox" class="recent-box">
+          <span class="empty" data-t="recentEmpty">还没有截过图</span>
+        </div>
+      </section>
+
+      <section id="settings" class="settings" hidden>
+        <div class="row">
+          <label data-t="dir">保存目录</label>
+          <div class="field">
+            <input id="dir" type="text" readonly />
+            <button id="pickDir" data-t="pick">选择</button>
+          </div>
+        </div>
+        <div class="row">
+          <label data-t="format">图片格式</label>
+          <div class="seg" id="format">
+            <button data-v="png">PNG</button>
+            <button data-v="jpg">JPG</button>
+          </div>
+        </div>
+        <div class="row">
+          <label data-t="copyAfter">存完同时复制</label>
+          <label class="switch"><input id="copyAfter" type="checkbox" /><i></i></label>
+        </div>
+        <div class="row">
+          <label data-t="revealAfter">存完定位到文件</label>
+          <label class="switch"><input id="revealAfter" type="checkbox" /><i></i></label>
+        </div>
+        <div class="row">
+          <label data-t="colorRow">标注颜色与粗细</label>
+          <div class="swatches" id="swatches"></div>
+          <div class="seg" id="stroke">
+            <button data-v="2" data-t="thin">细</button>
+            <button data-v="4" data-t="mid">中</button>
+            <button data-v="7" data-t="thick">粗</button>
+          </div>
+        </div>
+        <div class="row">
+          <label data-t="hotkeyRow">全局快捷键</label>
+          <div class="field">
+            <input id="hkField" type="text" readonly />
+            <button id="setHotkey" data-t="setHotkey">去设置</button>
+          </div>
+        </div>
+        <p class="note" data-t="noteLocal">全程本地处理，不联网、不上传，也不依赖第三方软件。</p>
+        <p class="note" data-t="noteLong">长截图需要你自己滚动页面，固定的顶栏会重复出现，超长页面分两段截更稳。</p>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="main.js"></script>
+  </body>
+</html>

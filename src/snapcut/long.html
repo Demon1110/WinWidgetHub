@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>SnapCut 长截图</title>
+    <style>
+      html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+      body {
+        background: #181a1f; color: #e9edf2; display: flex; flex-direction: column;
+        font: 11px/1.5 "Microsoft YaHei UI", "Segoe UI", sans-serif; user-select: none;
+      }
+      header { padding: 7px 10px 4px; font-size: 11px; color: #9aa3af; }
+      .frame {
+        flex: 1; min-height: 0; margin: 0 10px; border-radius: 6px; overflow: hidden;
+        background: #0f1115; display: flex; align-items: flex-start; justify-content: center;
+      }
+      .frame img { width: 100%; display: block; }
+      .meta { padding: 5px 10px; color: #9aa3af; font-variant-numeric: tabular-nums; }
+      footer { display: flex; gap: 6px; padding: 6px 10px 10px; }
+      button {
+        flex: 1; border: 1px solid #2c313a; background: #22262e; color: #e9edf2;
+        border-radius: 6px; padding: 5px 0; font: inherit; cursor: pointer;
+      }
+      button:hover { background: #2a2f38; }
+      button.primary { background: #0a84ff; border-color: #0a84ff; }
+      .tip { padding: 0 10px 6px; color: #6b7280; font-size: 10px; line-height: 1.5; }
+    </style>
+  </head>
+  <body data-ww-drag>
+    <header>长截图 · 自己滚动页面</header>
+    <div class="frame"><img id="thumb" alt="" /></div>
+    <div class="meta" id="meta">等待第一帧…</div>
+    <div class="tip">停手 5 秒自动收尾</div>
+    <footer>
+      <button id="done" class="primary">完成</button>
+      <button id="cancel">取消</button>
+    </footer>
+    <script src="long.js"></script>
+  </body>
+</html>

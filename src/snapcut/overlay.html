@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>SnapCut</title>
+    <link rel="stylesheet" href="overlay.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+
+    <div id="hud" class="hud" hidden></div>
+
+    <div id="bar" class="bar" hidden>
+      <button data-tool="rect" title="矩形">▭</button>
+      <button data-tool="ellipse" title="椭圆">◯</button>
+      <button data-tool="arrow" title="箭头">↗</button>
+      <button data-tool="pen" title="画笔">✎</button>
+      <button data-tool="highlight" title="荧光笔">▤</button>
+      <button data-tool="text" title="文字">T</button>
+      <button data-tool="num" title="序号">①</button>
+      <button data-tool="mosaic" title="马赛克">▦</button>
+      <button data-tool="undo" id="undoBtn" title="撤销 (Ctrl+Z)">↶</button>
+      <span class="sep"></span>
+      <button id="longBtn" class="wide" title="长截图">长截图</button>
+      <span class="sep"></span>
+      <button id="saveBtn" title="保存 (Ctrl+S)">⤓</button>
+      <button id="copyBtn" title="复制 (Enter)">⧉</button>
+      <button id="pinBtn" title="贴图">📌</button>
+      <button id="closeBtn" title="关闭 (Esc)">✕</button>
+    </div>
+
+    <div id="palette" class="palette" hidden>
+      <button class="dot" data-color="#ff3b30" style="--c: #ff3b30"></button>
+      <button class="dot" data-color="#ff9500" style="--c: #ff9500"></button>
+      <button class="dot" data-color="#ffd60a" style="--c: #ffd60a"></button>
+      <button class="dot" data-color="#34c759" style="--c: #34c759"></button>
+      <button class="dot" data-color="#0a84ff" style="--c: #0a84ff"></button>
+      <button class="dot" data-color="#ffffff" style="--c: #ffffff"></button>
+      <button class="dot" data-color="#000000" style="--c: #000000"></button>
+      <label class="dot ring" title="取色">
+        <input id="customColor" type="color" value="#ff3b30" />
+      </label>
+      <span class="sep"></span>
+      <button class="w" data-w="2">细</button>
+      <button class="w" data-w="4">中</button>
+      <button class="w" data-w="7">粗</button>
+    </div>
+
+    <div id="tipal" class="tipal">框选即标注</div>
+
+    <div id="textbox" class="textbox" hidden>
+      <input id="textInput" type="text" placeholder="输入文字，回车确认" />
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="overlay.js"></script>
+  </body>
+</html>

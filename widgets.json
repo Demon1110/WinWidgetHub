@@ -2,9 +2,38 @@
   "schema": 1,
   "repo": "https://github.com/Demon1110/WinWidgetHub",
   "base": "https://demon1110.github.io/WinWidgetHub/",
-  "updated": "2026-11-22",
-  "count": 98,
+  "updated": "2026-12-03",
+  "count": 97,
   "widgets": [
+    {
+      "id": "snapcut",
+      "name": "SnapCut 截图",
+      "description": "截图、标注、长截图、贴图，一个窗口全做完",
+      "version": "1.0.0",
+      "author": "WinWidget",
+      "category": "productivity",
+      "updated": "2026-12-03",
+      "icon": "https://demon1110.github.io/WinWidgetHub/src/snapcut/icon.svg",
+      "preview": "https://demon1110.github.io/WinWidgetHub/src/snapcut/preview/preview.webp",
+      "previews": [
+        "https://demon1110.github.io/WinWidgetHub/src/snapcut/preview/preview.webp"
+      ],
+      "permissions": [
+        "screen",
+        "clipboard",
+        "file.read",
+        "file.write",
+        "shell.launch"
+      ],
+      "bytes": 74246,
+      "sha256": "b02e26863b94a0e0ce3d25907549649fa4d3de5a501524b5a4e043e4c7b31caf",
+      "download": "https://demon1110.github.io/WinWidgetHub/widgets/snapcut-1.0.0.fwz",
+      "page": "https://github.com/Demon1110/WinWidgetHub/tree/main/src/snapcut",
+      "surfaces": [
+        "window"
+      ],
+      "defaultSurface": "window"
+    },
     {
       "id": "life",
       "name": "人生进度",
@@ -317,25 +346,6 @@
       "sha256": "7cd0cc7b08ecfa6f7ca61e5dc42e19b8655951d408f43ff10f44bbe5377a83df",
       "download": "https://demon1110.github.io/WinWidgetHub/widgets/copybook-1.0.0.fwz",
       "page": "https://github.com/Demon1110/WinWidgetHub/tree/main/src/copybook"
-    },
-    {
-      "id": "desk-widgets",
-      "name": "桌面小工具板",
-      "description": "时钟、日期、倒数和便签四块小面板挂在同一张卡上，哪块要留自己挑",
-      "version": "1.0.0",
-      "author": "WinWidget",
-      "category": "time",
-      "updated": "2026-11-21",
-      "icon": "https://demon1110.github.io/WinWidgetHub/src/desk-widgets/icon.svg",
-      "preview": "https://demon1110.github.io/WinWidgetHub/src/desk-widgets/preview/preview.webp",
-      "previews": [
-        "https://demon1110.github.io/WinWidgetHub/src/desk-widgets/preview/preview.webp"
-      ],
-      "permissions": [],
-      "bytes": 18712,
-      "sha256": "c37219f9e9a73228493d00038d22b33266b8d760cd434245c56bc7a3340bee2c",
-      "download": "https://demon1110.github.io/WinWidgetHub/widgets/desk-widgets-1.0.0.fwz",
-      "page": "https://github.com/Demon1110/WinWidgetHub/tree/main/src/desk-widgets"
     },
     {
       "id": "emoji-fusion",
@@ -765,30 +775,6 @@
       "sha256": "c43030e39bb09350bc5fbf890b97fcb8bc4a151708507092b3a55502e9b3a486",
       "download": "https://demon1110.github.io/WinWidgetHub/widgets/screensaver-1.0.0.fwz",
       "page": "https://github.com/Demon1110/WinWidgetHub/tree/main/src/screensaver"
-    },
-    {
-      "id": "screenshot-studio",
-      "name": "截图工坊",
-      "description": "整屏或框选截一张，在卡上拉框裁切，按比例对齐，完成后复制或存档",
-      "version": "1.0.0",
-      "author": "WinWidget",
-      "category": "productivity",
-      "updated": "2026-11-21",
-      "icon": "https://demon1110.github.io/WinWidgetHub/src/screenshot-studio/icon.svg",
-      "preview": "https://demon1110.github.io/WinWidgetHub/src/screenshot-studio/preview/preview.webp",
-      "previews": [
-        "https://demon1110.github.io/WinWidgetHub/src/screenshot-studio/preview/preview.webp"
-      ],
-      "permissions": [
-        "screen",
-        "clipboard",
-        "file.write",
-        "shell.launch"
-      ],
-      "bytes": 21757,
-      "sha256": "3f8e6cd847b48d4cf0c7abfdd580ac49c44edb554638a8f3756c756b0e61d06b",
-      "download": "https://demon1110.github.io/WinWidgetHub/widgets/screenshot-studio-1.0.0.fwz",
-      "page": "https://github.com/Demon1110/WinWidgetHub/tree/main/src/screenshot-studio"
     },
     {
       "id": "shooter",
